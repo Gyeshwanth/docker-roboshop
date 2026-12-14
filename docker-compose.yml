@@ -49,5 +49,6 @@ services:
 
 networks:
   default:
-    - name: roboshop
-      external: true # if manually created network mention true if case docker compose want network remove becz default it false
+     driver: bridge
+     name: roboshop
+     external: true # if manually created network mention true if case docker compose want network remove becz default it false
