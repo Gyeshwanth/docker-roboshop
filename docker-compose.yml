@@ -1,0 +1,53 @@
+services:
+  mongodb:
+    image: yeshwanthgosi/mongodb:v1
+    container_name: mongodb
+  catalogue:
+    image: yeshwanthgosi/catalogue:v1
+    container_name: catalogue
+    depends_on:
+      - mongodb
+  redis:
+    image: redis:7.0
+    container_name: redis
+  user:
+    image: yeshwanthgosi/user:v1
+    container_name: user
+    depends_on:
+      - mongodb
+      - redis
+  cart:
+    image: yeshwanthgosi/cart:v1
+    container_name: cart
+    depends_on:
+      - mongodb
+      - redis
+  mysql:
+    image: yeshwanthgosi/mysql:v1
+    container_name: mysql
+  shipping:
+    image: yeshwanthgosi/shipping:v1
+    container_name: shipping
+    depends_on:
+      - mysql
+      - cart
+  rabbitmq:
+    image: yeshwanthgosi/rabbitmq:v1
+    container_name: rabbitmq
+#    environment:
+#      RABBITMQ_DEFAULT_USER: roboshop
+#      RABBITMQ_DEFAULT_PASS: roboshop123 / i mention these property in my docker file
+
+  payment:
+    image: yeshwanthgosi/payment:v1
+    container_name: payment
+  frontend:
+    image: yeshwanthgosi/frontend:v1
+    container_name: frontend
+    ports:
+      - "80:80"
+
+networks:
+  hello:
+    - name: roboshop
+      external: true # if manually created network mention true if case docker compose want network remove becz default it false
