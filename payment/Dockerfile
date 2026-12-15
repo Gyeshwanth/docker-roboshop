@@ -32,8 +32,7 @@ ENV CART_HOST=cart \
     USER_PORT=8080 \
     AMQP_HOST=rabbitmq \
     AMQP_USER=roboshop \
-    AMQP_PASS=roboshop123 \
-
+    AMQP_PASS=roboshop123
 # Run as non-root user
 USER roboshop
 EXPOSE 8080
