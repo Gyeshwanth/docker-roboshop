@@ -2,6 +2,8 @@ services:
   mongodb:
     image: yeshwanthgosi/mongodb:v1
     container_name: mongodb
+    volumes:
+      - mongodb-data:/data/db
   catalogue:
     image: yeshwanthgosi/catalogue:v1
     container_name: catalogue
@@ -10,6 +12,8 @@ services:
   redis:
     image: redis:7.0
     container_name: redis
+    volumes:
+      - redis-data:/data
   user:
     image: yeshwanthgosi/user:v1
     container_name: user
@@ -25,6 +29,8 @@ services:
   mysql:
     image: yeshwanthgosi/mysql:v1
     container_name: mysql
+    volumes:
+     - mysql-data:/var/lib/mysql
   shipping:
     image: yeshwanthgosi/shipping:v1
     container_name: shipping
@@ -34,6 +40,8 @@ services:
   rabbitmq:
     image: yeshwanthgosi/rabbitmq:v1
     container_name: rabbitmq
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
 #    environment:
 #      RABBITMQ_DEFAULT_USER: roboshop
 #      RABBITMQ_DEFAULT_PASS: roboshop123 / i mention these property in my docker file
@@ -57,4 +65,10 @@ networks:
   default:
      driver: bridge
      name: roboshop
-     external: true # if manually created network mention true if case docker compose want network remove becz default it false
+#     external: true # if manually created network mention true if case docker compose want network remove becz default it false
+
+volumes:
+   mongodb-data:
+   redis-data:
+   mysql-data:
+   rabbitmq-data:
